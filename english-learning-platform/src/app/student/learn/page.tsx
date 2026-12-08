@@ -18,7 +18,7 @@ import {
   Clock,
 } from "lucide-react";
 
-type GradeFilter = "all" | "g6" | "g7" | "g8" | "g9" | "academic";
+type GradeFilter = "all" | "g6" | "g7" | "g8" | "g9" | "g10" | "g11" | "g12" | "academic";
 
 export default function LearnExplorerPage() {
   const [selectedSkill, setSelectedSkill] = useState<SkillType | "all">("reading");
@@ -47,6 +47,9 @@ export default function LearnExplorerPage() {
     { id: "g7", label: "Lớp 7" },
     { id: "g8", label: "Lớp 8" },
     { id: "g9", label: "Lớp 9" },
+    { id: "g10", label: "Lớp 10" },
+    { id: "g11", label: "Lớp 11" },
+    { id: "g12", label: "Lớp 12" },
     { id: "academic", label: "Academic B1 Foundation" },
   ];
 
@@ -56,6 +59,9 @@ export default function LearnExplorerPage() {
     g7: "Tiếng Anh 7",
     g8: "Tiếng Anh 8",
     g9: "Tiếng Anh 9",
+    g10: "Tiếng Anh 10",
+    g11: "Tiếng Anh 11",
+    g12: "Tiếng Anh 12",
     academic: "Tiếng Anh B1",
   };
 
@@ -64,6 +70,9 @@ export default function LearnExplorerPage() {
     if (lesson.id.startsWith("g7") || lesson.courseTitle?.includes("Tiếng Anh 7")) return "g7";
     if (lesson.id.startsWith("g8") || lesson.courseTitle?.includes("Tiếng Anh 8")) return "g8";
     if (lesson.id.startsWith("g9") || lesson.courseTitle?.includes("Tiếng Anh 9")) return "g9";
+    if (lesson.id.startsWith("g10") || lesson.courseTitle?.includes("Tiếng Anh 10")) return "g10";
+    if (lesson.id.startsWith("g11") || lesson.courseTitle?.includes("Tiếng Anh 11")) return "g11";
+    if (lesson.id.startsWith("g12") || lesson.courseTitle?.includes("Tiếng Anh 12")) return "g12";
     return "academic";
   };
 
@@ -106,7 +115,7 @@ export default function LearnExplorerPage() {
             Kho Bài Học & Lộ Trình Thích Ứng
           </h1>
           <p className="text-xs md:text-sm text-ink-muted">
-            Luyện tập 4 kỹ năng & Ngữ pháp theo phân phối chương trình GDPT 2018 (Lớp 6–9) và B1 Foundation.
+            Luyện tập 4 kỹ năng & Ngữ pháp theo phân phối chương trình GDPT 2018 (Lớp 6–12) và B1 Foundation.
           </p>
         </div>
 

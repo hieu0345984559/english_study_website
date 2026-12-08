@@ -2233,6 +2233,25 @@
         "MB435",
         "MB436"
       ]
+    },
+    {
+      "id": "EN-20261208-02",
+      "kind": "observed",
+      "title": "Bổ sung khối Lớp 10, Lớp 11 và Lớp 12 vào Kho Bài Học",
+      "date": "08/12/2026",
+      "stage": "Phát triển học liệu và bộ lọc khối lớp THPT",
+      "status": "Hoàn thành chỉnh sửa mã nguồn và build local; chưa chạy browser E2E và chưa deploy Render.",
+      "participants": "Chủ dự án yêu cầu bổ sung phần Lớp 10 đến 12 và commit để deploy lên Render; Antigravity chỉnh sửa mã nguồn, kiểm tra TypeScript/build và cập nhật nhật ký. Giờ, địa điểm thực tế ngoài phiên làm việc chưa xác nhận.",
+      "objective": "Mở rộng bộ lọc Khối lớp tại /student/learn từ Lớp 6–9 sang Lớp 6–12 và bổ sung học liệu mẫu cho Lớp 10, Lớp 11, Lớp 12 theo chương trình GDPT 2018 (Global Success).",
+      "equipment": "Linux Ubuntu; Node.js; Next.js 14.2.35; TypeScript; Git.",
+      "procedure": "Cập nhật GradeFilter, gradeOptions, courseDisplayNames, getGradeCategory và mô tả tại english-learning-platform/src/app/student/learn/page.tsx. Bổ sung 18 bài học mẫu (6 bài/khối lớp cho Lớp 10 Unit 1, Lớp 11 Unit 1, Lớp 12 Unit 1 cùng Đề Thi Giữa Học Kỳ I mỗi khối) vào initialLessons trong english-learning-platform/src/lib/mockData.ts. Chạy npx tsc --noEmit && npm run build.",
+      "results": "Biên dịch TypeScript và Next.js production build PASS (exit 0, 63/63 routes). Các bài Listening lớp 10–12 dùng transcript trong passage, chưa có file mp3 riêng trong public/audio/. Chưa chạy kiểm thử trình duyệt hay deploy Render.",
+      "lessons": "Cần giữ đồng bộ tên courseTitle và prefix id (g10, g11, g12) giữa mockData.ts và hàm getGradeCategory trong learn/page.tsx; tránh gán audioUrl trỏ tới file chưa tồn tại để không gây lỗi AudioPlayer.",
+      "next": "Commit thay đổi lên nhánh main để chủ dự án deploy lại trên Render; khi có điều kiện sẽ bổ sung audio mp3 thật cho Listening lớp 10–12 và kiểm tra hiển thị trực tiếp trên Render.",
+      "evidence": [
+        "MB444",
+        "MB445"
+      ]
     }
   ]
 }

@@ -920,3 +920,11 @@
 - Hoàn thiện `connect.py` cho Linux Ubuntu & Windows 11 (tự kiểm tra Node/npm/npx, `node_modules`, `prisma generate` theo OS, giải nén từ điển `data/dictionary.db`, chọn cổng trống tự động, build/chạy production local `next start` với `BASE_URL` khớp hoặc `--dev`, chờ HTTP 200 đúng Adaptive study mới mở trình duyệt, dọn process con khi `SIGINT`/`SIGTERM`), kèm cập nhật `store.tsx`, `dictionary.ts`, `middleware.ts`, `.gitignore` và `README.md`.
 - Kiểm thử trên Linux Ubuntu (Node v24.21.0): `npx tsc --noEmit` PASS; `connect.py --no-browser` (cổng 3008) & `--dev` (cổng 3020) trả HTTP 200; Brave headless qua `connect.py --no-browser --port 3022` (build 63/63 routes PASS, đăng nhập Student/Teacher/Admin, `/api/dictionary?q=adapt` 200, `Page errors: 0`, `HTTP 5xx: 0`, hết lỗi CORS). Nhánh Windows 11 chưa chạy thử trực tiếp trên máy Windows 11.
 - Nhật ký [EN-20261208-01](research-journal/NHAT_KY_NGHIEN_CUU.md); minh chứng [verification.md](research-journal/evidence/EN-20261208-01/verification.md), [browser-verify.log](research-journal/evidence/EN-20261208-01/browser-verify.log), [export-check.log](research-journal/evidence/EN-20261208-01/export-check.log), MB441–MB443. Export/--check PASS; phân trang Word chưa kiểm tra trực quan.
+
+
+## 2026-12-08 — Bổ sung khối Lớp 10, Lớp 11 và Lớp 12 vào Kho Bài Học (EN-20261208-02)
+
+- Mở rộng bộ lọc khối lớp tại `english-learning-platform/src/app/student/learn/page.tsx` (`GradeFilter`, `gradeOptions`, `courseDisplayNames`, `getGradeCategory` và mô tả trang) để hỗ trợ `Lớp 10`, `Lớp 11`, `Lớp 12` bên cạnh Lớp 6–9 và `Academic B1 Foundation`.
+- Bổ sung 18 bài học mẫu (6 bài/khối lớp cho Lớp 10 Unit 1, Lớp 11 Unit 1, Lớp 12 Unit 1 gồm Reading, Grammar, Writing, Speaking, Listening và Đề Thi Giữa Học Kỳ I mỗi khối) vào `english-learning-platform/src/lib/mockData.ts`.
+- Kiểm thử local: `npx tsc --noEmit && npm run build` PASS (exit 0, 63/63 routes). Các bài Listening lớp 10–12 dùng transcript trong `passage`, chưa có file audio `.mp3` riêng; chưa chạy browser E2E và chưa deploy Render.
+- Nhật ký [EN-20261208-02](research-journal/NHAT_KY_NGHIEN_CUU.md); minh chứng [verification.md](research-journal/evidence/EN-20261208-02/verification.md), [build.log](research-journal/evidence/EN-20261208-02/build.log), MB444–MB445. Export/--check PASS; phân trang Word chưa kiểm tra trực quan.

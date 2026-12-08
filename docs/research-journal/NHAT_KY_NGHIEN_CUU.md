@@ -3750,6 +3750,42 @@ Khi chuyển production: tạo/kết nối PostgreSQL, chốt migration/import a
 
 Học sinh ký: ____________________  Giáo viên hoặc người chứng kiến ký: ____________________
 
+## EN-20261208-02 Bổ sung khối Lớp 10, Lớp 11 và Lớp 12 vào Kho Bài Học
+
+**Loại:** Phiên ghi nhận trực tiếp. **Ngày:** 08/12/2026. **Trạng thái:** Hoàn thành chỉnh sửa mã nguồn và build local; chưa chạy browser E2E và chưa deploy Render..
+
+**Giai đoạn:** Phát triển học liệu và bộ lọc khối lớp THPT. **Giờ và địa điểm:** Chưa xác nhận.
+
+**Thành viên và vai trò:** Chủ dự án yêu cầu bổ sung phần Lớp 10 đến 12 và commit để deploy lên Render; Antigravity chỉnh sửa mã nguồn, kiểm tra TypeScript/build và cập nhật nhật ký. Giờ, địa điểm thực tế ngoài phiên làm việc chưa xác nhận.
+
+### 1 Mục tiêu cụ thể
+
+Mở rộng bộ lọc Khối lớp tại /student/learn từ Lớp 6–9 sang Lớp 6–12 và bổ sung học liệu mẫu cho Lớp 10, Lớp 11, Lớp 12 theo chương trình GDPT 2018 (Global Success).
+
+### 2 Dụng cụ và thiết bị
+
+Linux Ubuntu; Node.js; Next.js 14.2.35; TypeScript; Git.
+
+### 3 Tiến trình và quan sát
+
+Cập nhật GradeFilter, gradeOptions, courseDisplayNames, getGradeCategory và mô tả tại english-learning-platform/src/app/student/learn/page.tsx. Bổ sung 18 bài học mẫu (6 bài/khối lớp cho Lớp 10 Unit 1, Lớp 11 Unit 1, Lớp 12 Unit 1 cùng Đề Thi Giữa Học Kỳ I mỗi khối) vào initialLessons trong english-learning-platform/src/lib/mockData.ts. Chạy npx tsc --noEmit && npm run build.
+
+### 4 Dữ liệu và kết quả
+
+Biên dịch TypeScript và Next.js production build PASS (exit 0, 63/63 routes). Các bài Listening lớp 10–12 dùng transcript trong passage, chưa có file mp3 riêng trong public/audio/. Chưa chạy kiểm thử trình duyệt hay deploy Render.
+
+### 5 Sai sót và bài học
+
+Cần giữ đồng bộ tên courseTitle và prefix id (g10, g11, g12) giữa mockData.ts và hàm getGradeCategory trong learn/page.tsx; tránh gán audioUrl trỏ tới file chưa tồn tại để không gây lỗi AudioPlayer.
+
+### 6 Kế hoạch tiếp theo
+
+Commit thay đổi lên nhánh main để chủ dự án deploy lại trên Render; khi có điều kiện sẽ bổ sung audio mp3 thật cho Listening lớp 10–12 và kiểm tra hiển thị trực tiếp trên Render.
+
+**Minh chứng:** MB444, MB445.
+
+Học sinh ký: ____________________  Giáo viên hoặc người chứng kiến ký: ____________________
+
 ## Danh mục minh chứng
 
 Đường dẫn tính từ thư mục gốc dự án. SHA-256 và thời điểm đối chiếu nằm trong `evidence.json`. Ngày đối chiếu không phải ngày thực hiện nghiên cứu.
@@ -4197,6 +4233,8 @@ Học sinh ký: ____________________  Giáo viên hoặc người chứng kiến
 - **MB441**: [docs/research-journal/evidence/EN-20261208-01/verification.md](../../docs/research-journal/evidence/EN-20261208-01/verification.md). Root causes found (port conflict, stale .next vendor-chunks, local dictionary.db.gz, CORS middleware, hydration timeout) and verified checks on Linux Ubuntu.
 - **MB442**: [docs/research-journal/evidence/EN-20261208-01/browser-verify.log](../../docs/research-journal/evidence/EN-20261208-01/browser-verify.log). Full build (63/63 routes) and headless Brave verification across /, /auth/login, Student, Teacher, Admin routes and /api/dictionary via connect.py on port 3022.
 - **MB443**: [docs/research-journal/evidence/EN-20261208-01/export-check.log](../../docs/research-journal/evidence/EN-20261208-01/export-check.log). Research journal export and --check output after recording EN-20261208-01; PASS, visual pagination not verified.
+- **MB444**: [docs/research-journal/evidence/EN-20261208-02/verification.md](../../docs/research-journal/evidence/EN-20261208-02/verification.md). Phạm vi bổ sung bộ lọc và học liệu Lớp 10–12 (GDPT 2018 - Global Success) và giới hạn kiểm thử.
+- **MB445**: [docs/research-journal/evidence/EN-20261208-02/build.log](../../docs/research-journal/evidence/EN-20261208-02/build.log). Kết quả chạy npx tsc --noEmit && npm run build (63/63 routes PASS, exit 0).
 
 ## Quy tắc cập nhật
 

@@ -3543,6 +3543,22 @@
       "inspected_on": "2026-12-08",
       "event_date": "2026-12-08",
       "sha256": "ba7d71e37e67eb56363a54741bbaa00cb4ea348bd4ee239161e1a785f0cdbe3b"
+    },
+    {
+      "id": "MB444",
+      "path": "docs/research-journal/evidence/EN-20261208-02/verification.md",
+      "scope": "Phạm vi bổ sung bộ lọc và học liệu Lớp 10–12 (GDPT 2018 - Global Success) và giới hạn kiểm thử.",
+      "inspected_on": "2026-12-08",
+      "event_date": "2026-12-08",
+      "sha256": "4b155ebd915b126873d5e2f1a43c92d91cec17abad5d410d6b69d4ddfa266e6d"
+    },
+    {
+      "id": "MB445",
+      "path": "docs/research-journal/evidence/EN-20261208-02/build.log",
+      "scope": "Kết quả chạy npx tsc --noEmit && npm run build (63/63 routes PASS, exit 0).",
+      "inspected_on": "2026-12-08",
+      "event_date": "2026-12-08",
+      "sha256": "031b20cfbf046c9a8e99e86053a6b9991b87d26213370071a402911e78c5a7f4"
     }
   ]
 }
