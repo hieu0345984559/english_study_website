@@ -3786,6 +3786,42 @@ Commit thay đổi lên nhánh main để chủ dự án deploy lại trên Rend
 
 Học sinh ký: ____________________  Giáo viên hoặc người chứng kiến ký: ____________________
 
+## EN-20261208-03 Khắc phục lỗi Kho ghi âm chưa được cấu hình khi lưu/chấm Speaking trên Render
+
+**Loại:** Phiên ghi nhận trực tiếp. **Ngày:** 08/12/2026. **Trạng thái:** Hoàn thành sửa mã nguồn và kiểm thử unit/build local; chưa kiểm tra trực tiếp trên Render sau deploy..
+
+**Giai đoạn:** Vận hành lưu trữ bản ghi Speaking đa môi trường. **Giờ và địa điểm:** Chưa xác nhận.
+
+**Thành viên và vai trò:** Chủ dự án báo lỗi Kho ghi âm chưa được cấu hình và yêu cầu cấu hình lại; Antigravity chẩn đoán nguyên nhân, bổ sung cơ chế lưu inline fallback, chạy unit test/build và cập nhật nhật ký. Giờ, địa điểm thực tế ngoài phiên làm việc chưa xác nhận.
+
+### 1 Mục tiêu cụ thể
+
+Cho phép học sinh lưu bản ghi âm Speaking và gửi đánh giá AI ngay cả khi triển khai trên Render (chưa cấu hình Vercel Blob BLOB_READ_WRITE_TOKEN), đồng thời vẫn giữ nguyên luồng Vercel Blob private khi có token.
+
+### 2 Dụng cụ và thiết bị
+
+Linux Ubuntu; Node.js; Next.js 14.2.35; TypeScript; node:test; Git.
+
+### 3 Tiến trình và quan sát
+
+Kiểm tra audioStorage.ts, api/audio/upload/route.ts, uploadAudio.ts và AudioRecorder.tsx. Bổ sung parseInlineAudioUrl (giới hạn 3 MB) trong audioStorage.ts, nhánh storage=inline trong upload/route.ts và uploadAudio.ts, cùng test unit trong tests/audio-storage.test.cjs. Chạy node --test tests/audio-storage.test.cjs && npx tsc --noEmit && npm run build.
+
+### 4 Dữ liệu và kết quả
+
+11/11 test trong tests/audio-storage.test.cjs PASS; npx tsc --noEmit và npm run build PASS (exit 0, 63/63 routes). Chưa thử thu âm trực tiếp trên trình duyệt/Render live.
+
+### 5 Sai sót và bài học
+
+Phụ thuộc vào BLOB_READ_WRITE_TOKEN khiến môi trường ngoài Vercel (như Render hoặc local) bị chặn 503 ở tính năng Speaking; cần có fallback lưu dữ liệu hợp lệ vào PostgreSQL (Submission.audioUrl) với giới hạn kích thước an toàn.
+
+### 6 Kế hoạch tiếp theo
+
+Commit và push lên nhánh main để chủ dự án re-deploy trên Render rồi thử ghi âm và lưu bài Speaking.
+
+**Minh chứng:** MB446, MB447.
+
+Học sinh ký: ____________________  Giáo viên hoặc người chứng kiến ký: ____________________
+
 ## Danh mục minh chứng
 
 Đường dẫn tính từ thư mục gốc dự án. SHA-256 và thời điểm đối chiếu nằm trong `evidence.json`. Ngày đối chiếu không phải ngày thực hiện nghiên cứu.
@@ -4235,6 +4271,8 @@ Học sinh ký: ____________________  Giáo viên hoặc người chứng kiến
 - **MB443**: [docs/research-journal/evidence/EN-20261208-01/export-check.log](../../docs/research-journal/evidence/EN-20261208-01/export-check.log). Research journal export and --check output after recording EN-20261208-01; PASS, visual pagination not verified.
 - **MB444**: [docs/research-journal/evidence/EN-20261208-02/verification.md](../../docs/research-journal/evidence/EN-20261208-02/verification.md). Phạm vi bổ sung bộ lọc và học liệu Lớp 10–12 (GDPT 2018 - Global Success) và giới hạn kiểm thử.
 - **MB445**: [docs/research-journal/evidence/EN-20261208-02/build.log](../../docs/research-journal/evidence/EN-20261208-02/build.log). Kết quả chạy npx tsc --noEmit && npm run build (63/63 routes PASS, exit 0).
+- **MB446**: [docs/research-journal/evidence/EN-20261208-03/verification.md](../../docs/research-journal/evidence/EN-20261208-03/verification.md). Phân tích nguyên nhân lỗi 503 kho ghi âm trên Render và giải pháp fallback lưu inline data URL.
+- **MB447**: [docs/research-journal/evidence/EN-20261208-03/build.log](../../docs/research-journal/evidence/EN-20261208-03/build.log). Kết quả chạy node --test tests/audio-storage.test.cjs (11/11 PASS), npx tsc --noEmit và npm run build (63/63 routes PASS, exit 0).
 
 ## Quy tắc cập nhật
 

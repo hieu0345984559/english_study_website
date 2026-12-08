@@ -2,6 +2,7 @@ import prisma from './prisma';
 import { head } from '@vercel/blob';
 import { randomUUID } from 'crypto';
 export const MAX_AUDIO_SIZE = 20 * 1024 * 1024;
+export const MAX_INLINE_AUDIO_SIZE = 3 * 1024 * 1024;
 export const AUDIO_TYPES = ['audio/webm','audio/mp4','audio/ogg','audio/wav','audio/x-wav','audio/mpeg'];
 type Actor = { id: string; role: string };
 const idPattern = /^[a-zA-Z0-9_-]{1,100}$/;
@@ -41,7 +42,16 @@ export function audioPathFromUrl(url: unknown) {
  if(audioPlaybackUrl(pathname)!==url)throw Object.assign(new Error('Link ghi âm không hợp lệ.'),{status:400});
  return pathname;
 }
+export function parseInlineAudioUrl(url: string) {
+ const match=/^data:(audio\/(?:webm|mp4|ogg|wav|x-wav|mpeg));base64,([A-Za-z0-9+/=]+)$/.exec(url);
+ if(!match)throw Object.assign(new Error('Dữ liệu ghi âm nội tuyến không hợp lệ.'),{status:400});
+ const size=Buffer.from(match[2],'base64').byteLength;
+ validateAudio(match[1],size);
+ if(size>MAX_INLINE_AUDIO_SIZE)throw Object.assign(new Error('Bản ghi vượt quá giới hạn 3 MB.'),{status:400});
+ return url;
+}
 export async function validateSubmissionAudio(url: unknown,user: Actor,assignmentId: string) {
+ if(typeof url==='string'&&url.startsWith('data:audio/'))return parseInlineAudioUrl(url);
  const pathname=audioPathFromUrl(url);const scope=parseAudioPath(pathname);
  if(scope.ownerId!==user.id||scope.assignmentId!==assignmentId)throw Object.assign(new Error('Bản ghi không thuộc học sinh hoặc bài tập này.'),{status:403});
  const blob=await head(pathname);validateAudio(blob.contentType,blob.size);return audioPlaybackUrl(pathname);

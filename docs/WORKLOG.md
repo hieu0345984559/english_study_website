@@ -928,3 +928,11 @@
 - Bổ sung 18 bài học mẫu (6 bài/khối lớp cho Lớp 10 Unit 1, Lớp 11 Unit 1, Lớp 12 Unit 1 gồm Reading, Grammar, Writing, Speaking, Listening và Đề Thi Giữa Học Kỳ I mỗi khối) vào `english-learning-platform/src/lib/mockData.ts`.
 - Kiểm thử local: `npx tsc --noEmit && npm run build` PASS (exit 0, 63/63 routes). Các bài Listening lớp 10–12 dùng transcript trong `passage`, chưa có file audio `.mp3` riêng; chưa chạy browser E2E và chưa deploy Render.
 - Nhật ký [EN-20261208-02](research-journal/NHAT_KY_NGHIEN_CUU.md); minh chứng [verification.md](research-journal/evidence/EN-20261208-02/verification.md), [build.log](research-journal/evidence/EN-20261208-02/build.log), MB444–MB445. Export/--check PASS; phân trang Word chưa kiểm tra trực quan.
+
+
+## 2026-12-08 — Khắc phục lỗi Kho ghi âm chưa được cấu hình trên Render (EN-20261208-03)
+
+- Nguyên nhân: `audioStorageReady()` trước đây chỉ trả về `true` khi có `BLOB_READ_WRITE_TOKEN` (hoặc `BLOB_STORE_ID + VERCEL_OIDC_TOKEN`) của Vercel Blob, khiến môi trường Render trả về `503: Kho ghi âm chưa được cấu hình.` khi lưu bản ghi Speaking.
+- Giải pháp: Bổ sung cơ chế fallback lưu inline `data:audio/...;base64,...` (giới hạn 3 MB/bản ghi) trong `audioStorage.ts`, `api/audio/upload/route.ts` và `uploadAudio.ts` khi chưa cấu hình Vercel Blob, lưu trực tiếp vào cột `Submission.audioUrl` trên PostgreSQL (hoặc SQLite local) mà vẫn giữ nguyên luồng Vercel Blob private khi có token.
+- Kiểm thử: `node --test tests/audio-storage.test.cjs` PASS (11/11 tests, gồm test inline fallback mới); `npx tsc --noEmit` và `npm run build` PASS (exit 0, 63/63 routes). Chưa thử thu âm trực tiếp trên Render live.
+- Nhật ký [EN-20261208-03](research-journal/NHAT_KY_NGHIEN_CUU.md); minh chứng [verification.md](research-journal/evidence/EN-20261208-03/verification.md), [build.log](research-journal/evidence/EN-20261208-03/build.log), MB446–MB447. Export/--check PASS; phân trang Word chưa kiểm tra trực quan.

@@ -1,0 +1,127 @@
+✔ path parsing rejects arbitrary URLs, traversal, wrong owner/scope; URL canonical roundtrip (17.128247ms)
+✔ audio sizes/MIME validation includes mobile MP4/OGG and blocks forged type/empty/large (7.836769ms)
+✔ upload requires student/member/open speaking and rejects final submissions (14.626502ms)
+✔ teacher read requires exact saved submission and class ownership; other students denied (7.831394ms)
+✔ submissions must reference existing blob owned by student and bound to assignment (6.360188ms)
+✔ private playback route authenticates, streams ranges and sets no-store (28.317826ms)
+✔ upload prepare and legacy small upload store private files; token has size/time/overwrite limits (21.489263ms)
+✔ editing text draft preserves previously stored audio when field omitted (25.588657ms)
+✔ Speaking final requires stored audio; foreign recording fails before database writes (24.415716ms)
+✔ audio-only Speaking final writes private audio reference with pending teacher grade (14.087636ms)
+✔ inline audio fallback works without Vercel Blob and validates data URLs (10.029065ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 414.12873
+
+> adaptive-study@1.0.0 build
+> node scripts/build-auto.cjs
+
+  ▲ Next.js 14.2.35
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully
+   Linting and checking validity of types     ✓ Linting and checking validity of types 
+   Collecting page data     ✓ Collecting page data 
+ ✓ Generating static pages (63/63)
+   Collecting build traces     ✓ Collecting build traces 
+   Finalizing page optimization     ✓ Finalizing page optimization 
+
+Route (app)                                                 Size     First Load JS
+┌ ○ /                                                       6.15 kB         162 kB
+├ ○ /_not-found                                             876 B          88.2 kB
+├ ƒ /admin                                                  3.66 kB        99.7 kB
+├ ƒ /admin/content                                          2.7 kB          148 kB
+├ ƒ /admin/users                                            3.39 kB        99.5 kB
+├ ƒ /api/admin/stats                                        0 B                0 B
+├ ƒ /api/admin/users                                        0 B                0 B
+├ ƒ /api/ai/chat                                            0 B                0 B
+├ ƒ /api/ai/evaluate                                        0 B                0 B
+├ ƒ /api/ai/tutor                                           0 B                0 B
+├ ƒ /api/assignments                                        0 B                0 B
+├ ƒ /api/assignments/[id]                                   0 B                0 B
+├ ƒ /api/assignments/[id]/attachments                       0 B                0 B
+├ ƒ /api/assignments/[id]/submissions                       0 B                0 B
+├ ƒ /api/audio/play                                         0 B                0 B
+├ ƒ /api/audio/upload                                       0 B                0 B
+├ ƒ /api/audio/upload-token                                 0 B                0 B
+├ ƒ /api/auth/login                                         0 B                0 B
+├ ƒ /api/auth/logout                                        0 B                0 B
+├ ƒ /api/auth/me                                            0 B                0 B
+├ ƒ /api/auth/recover                                       0 B                0 B
+├ ƒ /api/auth/register                                      0 B                0 B
+├ ƒ /api/auth/register/otp                                  0 B                0 B
+├ ƒ /api/auth/reset-password                                0 B                0 B
+├ ƒ /api/auth/switch-role                                   0 B                0 B
+├ ƒ /api/classes                                            0 B                0 B
+├ ƒ /api/classes/[id]                                       0 B                0 B
+├ ƒ /api/classes/join                                       0 B                0 B
+├ ƒ /api/dictionary                                         0 B                0 B
+├ ƒ /api/grading/[submissionId]                             0 B                0 B
+├ ƒ /api/notifications                                      0 B                0 B
+├ ƒ /api/placement                                          0 B                0 B
+├ ƒ /api/roleplay/classes                                   0 B                0 B
+├ ƒ /api/roleplay/conversation                              0 B                0 B
+├ ƒ /api/roleplay/me                                        0 B                0 B
+├ ƒ /api/roleplay/practices                                 0 B                0 B
+├ ƒ /api/student/progress                                   0 B                0 B
+├ ƒ /api/submissions                                        0 B                0 B
+├ ƒ /api/teacher/generate-assignment                        0 B                0 B
+├ ƒ /api/teacher/import-docx                                0 B                0 B
+├ ƒ /api/vocab                                              0 B                0 B
+├ ƒ /api/vocab/review                                       0 B                0 B
+├ ƒ /api/vocab/settings                                     0 B                0 B
+├ ○ /auth/login                                             3.43 kB         159 kB
+├ ○ /auth/recover                                           3.36 kB        99.4 kB
+├ ○ /auth/register                                          3.68 kB         159 kB
+├ ○ /auth/reset-password                                    3.79 kB        99.9 kB
+├ ƒ /join                                                   151 B          87.5 kB
+├ ƒ /student/classroom                                      4.78 kB         160 kB
+├ ƒ /student/classroom/[classId]/assignment/[assignmentId]  8.47 kB         205 kB
+├ ƒ /student/home                                           4.55 kB         173 kB
+├ ƒ /student/learn                                          6.1 kB          162 kB
+├ ƒ /student/learn/[skill]/[lessonId]                       9.1 kB          173 kB
+├ ƒ /student/notifications                                  181 B           151 kB
+├ ƒ /student/onboarding                                     4.63 kB         160 kB
+├ ƒ /student/placement-test                                 6.29 kB         156 kB
+├ ƒ /student/placement-test/result                          5.63 kB         161 kB
+├ ƒ /student/progress                                       2.44 kB         161 kB
+├ ƒ /student/roleplay                                       3.06 kB         117 kB
+├ ƒ /student/roleplay/[slug]                                7 kB            128 kB
+├ ƒ /student/session-summary                                5.84 kB         165 kB
+├ ƒ /student/settings                                       3.19 kB         150 kB
+├ ƒ /student/vocabulary                                     6.3 kB          172 kB
+├ ƒ /student/vocabulary/flashcard                           3.71 kB         169 kB
+├ ƒ /student/workspace/listening/[id]                       3.52 kB         103 kB
+├ ƒ /student/workspace/reading/[id]                         5.3 kB          101 kB
+├ ƒ /student/workspace/speaking/[id]                        1.03 kB         138 kB
+├ ƒ /student/workspace/thematic-pack/[packId]               11.2 kB         167 kB
+├ ƒ /student/workspace/writing/[id]                         5.24 kB         101 kB
+├ ƒ /teacher/assignments                                    3.01 kB         159 kB
+├ ƒ /teacher/assignments/[id]/submissions                   3.01 kB        99.1 kB
+├ ƒ /teacher/assignments/[id]/versions                      5.94 kB         102 kB
+├ ƒ /teacher/assignments/create                             5.57 kB         161 kB
+├ ƒ /teacher/assignments/import-docx                        9.93 kB         106 kB
+├ ƒ /teacher/classes                                        3.35 kB         159 kB
+├ ƒ /teacher/classes/[id]                                   4.37 kB         100 kB
+├ ƒ /teacher/dashboard                                      3.57 kB         159 kB
+├ ƒ /teacher/grading                                        3.06 kB         159 kB
+├ ƒ /teacher/grading/[submissionId]                         5.04 kB         101 kB
+├ ƒ /teacher/notifications                                  182 B           151 kB
+├ ƒ /teacher/roleplay                                       4.35 kB         100 kB
+└ ƒ /teacher/settings                                       3.87 kB        99.9 kB
++ First Load JS shared by all                               87.3 kB
+  ├ chunks/2117-b76d4704f3d74ffd.js                         31.7 kB
+  ├ chunks/fd9d1056-9578f614f22eb39e.js                     53.6 kB
+  └ other shared chunks (total)                             1.97 kB
+
+
+ƒ Middleware                                                26.6 kB
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

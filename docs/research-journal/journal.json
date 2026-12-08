@@ -2252,6 +2252,25 @@
         "MB444",
         "MB445"
       ]
+    },
+    {
+      "id": "EN-20261208-03",
+      "kind": "observed",
+      "title": "Khắc phục lỗi Kho ghi âm chưa được cấu hình khi lưu/chấm Speaking trên Render",
+      "date": "08/12/2026",
+      "stage": "Vận hành lưu trữ bản ghi Speaking đa môi trường",
+      "status": "Hoàn thành sửa mã nguồn và kiểm thử unit/build local; chưa kiểm tra trực tiếp trên Render sau deploy.",
+      "participants": "Chủ dự án báo lỗi Kho ghi âm chưa được cấu hình và yêu cầu cấu hình lại; Antigravity chẩn đoán nguyên nhân, bổ sung cơ chế lưu inline fallback, chạy unit test/build và cập nhật nhật ký. Giờ, địa điểm thực tế ngoài phiên làm việc chưa xác nhận.",
+      "objective": "Cho phép học sinh lưu bản ghi âm Speaking và gửi đánh giá AI ngay cả khi triển khai trên Render (chưa cấu hình Vercel Blob BLOB_READ_WRITE_TOKEN), đồng thời vẫn giữ nguyên luồng Vercel Blob private khi có token.",
+      "equipment": "Linux Ubuntu; Node.js; Next.js 14.2.35; TypeScript; node:test; Git.",
+      "procedure": "Kiểm tra audioStorage.ts, api/audio/upload/route.ts, uploadAudio.ts và AudioRecorder.tsx. Bổ sung parseInlineAudioUrl (giới hạn 3 MB) trong audioStorage.ts, nhánh storage=inline trong upload/route.ts và uploadAudio.ts, cùng test unit trong tests/audio-storage.test.cjs. Chạy node --test tests/audio-storage.test.cjs && npx tsc --noEmit && npm run build.",
+      "results": "11/11 test trong tests/audio-storage.test.cjs PASS; npx tsc --noEmit và npm run build PASS (exit 0, 63/63 routes). Chưa thử thu âm trực tiếp trên trình duyệt/Render live.",
+      "lessons": "Phụ thuộc vào BLOB_READ_WRITE_TOKEN khiến môi trường ngoài Vercel (như Render hoặc local) bị chặn 503 ở tính năng Speaking; cần có fallback lưu dữ liệu hợp lệ vào PostgreSQL (Submission.audioUrl) với giới hạn kích thước an toàn.",
+      "next": "Commit và push lên nhánh main để chủ dự án re-deploy trên Render rồi thử ghi âm và lưu bài Speaking.",
+      "evidence": [
+        "MB446",
+        "MB447"
+      ]
     }
   ]
 }

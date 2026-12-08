@@ -3559,6 +3559,22 @@
       "inspected_on": "2026-12-08",
       "event_date": "2026-12-08",
       "sha256": "031b20cfbf046c9a8e99e86053a6b9991b87d26213370071a402911e78c5a7f4"
+    },
+    {
+      "id": "MB446",
+      "path": "docs/research-journal/evidence/EN-20261208-03/verification.md",
+      "scope": "Phân tích nguyên nhân lỗi 503 kho ghi âm trên Render và giải pháp fallback lưu inline data URL.",
+      "inspected_on": "2026-12-08",
+      "event_date": "2026-12-08",
+      "sha256": "13242d0cbb8afb6d6c19af5cb90e12c252ef6ac8307c08a1d182b8561cefc2b1"
+    },
+    {
+      "id": "MB447",
+      "path": "docs/research-journal/evidence/EN-20261208-03/build.log",
+      "scope": "Kết quả chạy node --test tests/audio-storage.test.cjs (11/11 PASS), npx tsc --noEmit và npm run build (63/63 routes PASS, exit 0).",
+      "inspected_on": "2026-12-08",
+      "event_date": "2026-12-08",
+      "sha256": "9bd9063b2575642562f15c43e7e00e293b132edb2c97862c67e3aa2e5d72137a"
     }
   ]
 }
