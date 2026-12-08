@@ -1,0 +1,8 @@
+2026-12-03 — Prisma connectivity diagnosis (password redacted; no connection URL stored)
+Command: npx prisma db execute --schema prisma/schema.vercel.prisma --stdin; SQL: SELECT 1;
+Pooler mode: Supavisor session, port 5432.
+aws-0-ap-southeast-1.pooler.supabase.com: exit 1 — FATAL: (ENOTFOUND) tenant/user prisma.rarldbpjhjzaceyaeynf not found.
+aws-1-ap-southeast-1.pooler.supabase.com: exit 0 — Script executed successfully.
+aws-2-ap-southeast-1.pooler.supabase.com: exit 1 — P1001, host not reachable.
+aws-3-ap-southeast-1.pooler.supabase.com: exit 1 — P1001, host not reachable.
+Resolved host: aws-1-ap-southeast-1.pooler.supabase.com.

@@ -1,0 +1,7 @@
+.vercel
+.env*
+!.env.example
+.npm-cache/
+node_modules/
+.next/
+prisma/dev.db*

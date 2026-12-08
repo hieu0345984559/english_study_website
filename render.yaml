@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: Adaptive-English
+    runtime: node
+    region: singapore
+    plan: free
+    rootDir: english-learning-platform
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: BASE_URL
+        sync: false
+      - key: MWAPI_API_KEY
+        sync: false

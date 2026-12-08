@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adaptive English — Nền tảng học tiếng Anh thích ứng</title>
+  <style>
+    :root {
+      --bg: #f6f8fc;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      max-width: 680px;
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+    .badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 { margin: 0 0 10px; font-size: 28px; }
+    p { color: var(--muted); line-height: 1.6; margin: 0 0 18px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0; }
+    a.btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      color: var(--ink);
+      background: #fff;
+    }
+    a.btn.primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    a.btn.primary:hover { background: var(--primary-hover); }
+    .note {
+      font-size: 13px;
+      color: var(--muted);
+      background: #f8fafc;
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    code { background: #e2e8f0; padding: 2px 5px; border-radius: 4px; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <span class="badge">Adaptive English · GitHub Pages Portal</span>
+    <h1>Small steps. Real progress.</h1>
+    <p>
+      Đây là trang cổng tĩnh trên GitHub Pages cho dự án <strong>Adaptive English</strong>.
+      Ứng dụng đầy đủ (Next.js Frontend + Backend API, xác thực, Prisma DB, FSRS từ vựng,
+      luyện nói nhập vai &amp; lớp học) chạy trên máy chủ Node.js (Render / Local).
+    </p>
+    <div class="actions">
+      <a class="btn primary" href="https://adaptive-english.onrender.com" target="_blank" rel="noopener">
+        Mở ứng dụng trên Render
+      </a>
+      <a class="btn" href="https://github.com/hieu0345984559/english_study_website" target="_blank" rel="noopener">
+        Xem mã nguồn trên GitHub
+      </a>
+    </div>
+    <div class="note">
+      Chạy trên máy cá nhân (Linux Ubuntu / Windows 11): tải mã nguồn và chạy
+      <code>python3 connect.py</code> (Ubuntu) hoặc <code>python connect.py</code> (Windows 11).
+    </div>
+  </main>
+</body>
+</html>

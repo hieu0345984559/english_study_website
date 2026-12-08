@@ -1,0 +1,9 @@
+2026-12-03 — Render live verification
+Service: Adaptive-English (Free), https://adaptive-english.onrender.com
+Deployment: dep-dc8p30dg1s2s73alnd2g
+Commit: a91a2e014c4512d46b9ef9a4effe8557969b6d80
+Deployment status: live; app log: Next.js Ready in 2.7s.
+GET /: HTTP 200, 25,542 bytes.
+POST /api/auth/login with a dummy non-existent example.invalid address: HTTP 401; response: account does not exist.
+Interpretation: Prisma connected and queried the User table; 401 is expected for a non-existent test account.
+DATABASE_URL secret value omitted from this evidence.

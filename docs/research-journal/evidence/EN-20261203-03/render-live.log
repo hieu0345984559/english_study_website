@@ -1,0 +1,8 @@
+Ngày kiểm tra: 2026-12-03
+Repo: Phuc-Project/Adaptive-English, branch main
+Commit: 96d54715431db50f45452e3e72f11ce0f2567669 (feat(roleplay): integrate scenario chat into Leaf bubble)
+Render service: Adaptive-English (srv-dc8hduuc6qcc73f1sqng)
+Deploy: dep-dc8jt849v7es73dvlko0; trigger new_commit; status live
+GET https://adaptive-english.onrender.com/ : HTTP 200, 25,542 bytes
+POST /api/roleplay/conversation, no session: HTTP 401 (expected auth boundary)
+Limit: authenticated conversation/MWAPI key/microphone not verified.

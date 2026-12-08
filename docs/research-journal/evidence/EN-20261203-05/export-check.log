@@ -1,0 +1,6 @@
+2026-12-03
+Command: python scripts/export_research_journal.py
+Result: PASS, exit 0.
+Command: python scripts/export_research_journal.py --check
+Expected final recorded result after this entry is indexed: PASS, 103 entries, 440 evidence items; content and DOCX package check PASS; visual pagination NOT_VERIFIED.
+Historical source warnings remain preserved by the exporter.

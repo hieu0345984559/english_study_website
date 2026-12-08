@@ -1,0 +1,11 @@
+Ngày: 2026-12-03 (Asia/Bangkok)
+Render service: Adaptive-English, ID srv-dc8hduuc6qcc73f1sqng, workspace tea-d23i2t63jp1c739ubcsg
+Plan/status/region: Free / not_suspended / Singapore
+Root directory: english-learning-platform
+Configured build command: npm ci && npx prisma generate && npm run build
+Configured start command: npm start
+Render Postgres inventory: no Postgres instances found in selected workspace.
+Application error logs since the current live deploy: no records returned.
+Request logs for /api/auth/register and /api/auth/login in the queried period: no records returned.
+No production registration/login was performed; no database query or write was executed; no secret values were requested or read.
+Absence of logs does not prove there were no earlier requests outside the queried period.

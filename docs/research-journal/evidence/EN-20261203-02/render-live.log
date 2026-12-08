@@ -1,0 +1,7 @@
+Render service: Adaptive-English (https://adaptive-english.onrender.com)
+Commit: fc93704315770b802bf18a3a27ba71e6a6f03d27
+Deploy: dep-dc8jjk1srm7s73cnlg5g
+Final Render status: live; trigger new_commit; workspace region Singapore.
+HTTP GET /: 200, title `Adaptive study — Nền tảng học tiếng Anh thích ứng`.
+HTTP POST /api/roleplay/conversation without session: 401, expected authentication guard.
+Not verified: authenticated AI turn, MWAPI production key, browser speech recognition, microphone or spoken playback.
