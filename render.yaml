@@ -5,14 +5,14 @@ services:
     region: singapore
     plan: free
     rootDir: english-learning-platform
-    buildCommand: npm ci && npm run build
+    buildCommand: npm ci --include=dev && npm run build
     startCommand: npm start
     envVars:
-      - key: NODE_ENV
-        value: production
       - key: DATABASE_URL
         sync: false
       - key: BASE_URL
+        sync: false
+      - key: GEMINI_API_KEY
         sync: false
       - key: MWAPI_API_KEY
         sync: false

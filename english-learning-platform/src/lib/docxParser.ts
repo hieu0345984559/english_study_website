@@ -395,11 +395,12 @@ export async function parseBinaryDocx(
 
   let generationSource: 'real' | 'rule-based' | undefined;
   let generationModel: string | undefined;
-  if (mode === 'generate_from_content' || getAiProviderInfo().provider === 'mwapi') {
+  const activeProvider = getAiProviderInfo();
+  const hasRealAi = Boolean(activeProvider.isConfigured || (activeProvider.provider && activeProvider.provider !== 'none'));
+  if (mode === 'generate_from_content' || hasRealAi) {
     generationSource = 'rule-based';
-    const provider = getAiProviderInfo();
-    if(mode==='generate_from_content' && provider.provider!=='mwapi') throw new Error('Chưa cấu hình dịch vụ AI tạo đề.');
-    if (provider.provider === 'mwapi') {
+    if(mode==='generate_from_content' && !hasRealAi) throw new Error('Chưa cấu hình dịch vụ AI tạo đề.');
+    if (hasRealAi) {
       const sources = (rawXmlText.match(/<w:p(?:\s[^>]*)?>[\s\S]*?<\/w:p>/g) || []).map((paragraph, index) => ({
         locator: `P#${index + 1}`,
         text: (paragraph.match(/<w:t(?:\s[^>]*)?>[\s\S]*?<\/w:t>/g) || []).map((node) => node.replace(/<[^>]+>/g, '')).join(' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').trim(),
@@ -448,7 +449,7 @@ export async function parseBinaryDocx(
       });
       inferredAnswersCount = strategy === 'generated' ? questions.length : 0;
       generationSource = 'real';
-      generationModel = provider.model;
+      generationModel = activeProvider.model;
     }
   }
 

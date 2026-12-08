@@ -25,7 +25,8 @@ export async function POST(request: Request) {
       return !['assistant', 'user'].includes(String(item.role)) || typeof item.text !== 'string' || item.text.length > 500;
     })) return NextResponse.json({ error: 'Lịch sử hội thoại không hợp lệ.' }, { status: 400 });
 
-    if (getAiProviderInfo().provider !== 'mwapi') {
+    const aiProvider = getAiProviderInfo();
+    if (!aiProvider.isConfigured && aiProvider.provider === 'none') {
       return NextResponse.json({ error: 'AI hội thoại chưa được cấu hình trên máy chủ.' }, { status: 503 });
     }
 
